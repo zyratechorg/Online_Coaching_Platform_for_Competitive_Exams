@@ -84,6 +84,7 @@
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            min-width: 0;
             transition: all 0.3s ease;
         }
 
@@ -264,8 +265,10 @@
 
             <div style="padding: 16px; border-top: 1px solid var(--border-color);">
                 <div class="d-xl-none" style="display: flex; gap: 8px; margin-bottom: 16px;">
-                    <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
-                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode"
+                        style="flex: 1;"><i class="ph ph-moon"></i></button>
+                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL"
+                        style="font-size: 14px; flex: 1;">RTL</button>
                 </div>
                 <a href="index.html" class="sidebar-link" style="color: #dc3545;"><i class="ph ph-sign-out"></i>
                     Logout</a>
@@ -516,51 +519,52 @@
                                 </div>
 
                                 <div style="width: 100%; overflow-x: auto; border-radius: 8px;">
-                                    <table style="width: 100%; min-width: 600px; text-align: left; border-collapse: collapse; font-size: 14px; white-space: nowrap;">
+                                    <table
+                                        style="width: 100%; min-width: 600px; text-align: left; border-collapse: collapse; font-size: 14px; white-space: nowrap;">
                                         <thead>
                                             <tr style="border-bottom: 1px solid var(--border-color);">
                                                 <th
                                                     style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
                                                     Topic (Weakness)</th>
-                                            <th
-                                                style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
-                                                Accuracy</th>
-                                            <th
-                                                style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
-                                                Action</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr style="border-bottom: 1px solid var(--border-color);">
-                                            <td style="padding: 12px 0; font-weight: 500;">Monetary Policy</td>
-                                            <td style="padding: 12px 0; color: #e74c3c; font-weight: 600;">38%</td>
-                                            <td style="padding: 12px 0;"><a href="mock-tests.html"
-                                                    class="btn btn-outline"
-                                                    style="padding: 4px 12px; font-size: 12px;">Practice</a></td>
-                                        </tr>
-                                        <tr style="border-bottom: 1px solid var(--border-color);">
-                                            <td style="padding: 12px 0; font-weight: 500;">Ocean Currents</td>
-                                            <td style="padding: 12px 0; color: #f39c12; font-weight: 600;">52%</td>
-                                            <td style="padding: 12px 0;"><a href="mock-tests.html"
-                                                    class="btn btn-outline"
-                                                    style="padding: 4px 12px; font-size: 12px;">Practice</a></td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 12px 0; font-weight: 500;">Fundamental Duties</td>
-                                            <td style="padding: 12px 0; color: #f39c12; font-weight: 600;">58%</td>
-                                            <td style="padding: 12px 0;"><a href="#"
-                                                    style="color: var(--brand-primary); font-size: 12px; font-weight: 500;">Watch
-                                                    Video</a></td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                                                <th
+                                                    style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
+                                                    Accuracy</th>
+                                                <th
+                                                    style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
+                                                    Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <td style="padding: 12px 0; font-weight: 500;">Monetary Policy</td>
+                                                <td style="padding: 12px 0; color: #e74c3c; font-weight: 600;">38%</td>
+                                                <td style="padding: 12px 0;"><a href="mock-tests.html"
+                                                        class="btn btn-outline"
+                                                        style="padding: 4px 12px; font-size: 12px;">Practice</a></td>
+                                            </tr>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <td style="padding: 12px 0; font-weight: 500;">Ocean Currents</td>
+                                                <td style="padding: 12px 0; color: #f39c12; font-weight: 600;">52%</td>
+                                                <td style="padding: 12px 0;"><a href="mock-tests.html"
+                                                        class="btn btn-outline"
+                                                        style="padding: 4px 12px; font-size: 12px;">Practice</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 12px 0; font-weight: 500;">Fundamental Duties</td>
+                                                <td style="padding: 12px 0; color: #f39c12; font-weight: 600;">58%</td>
+                                                <td style="padding: 12px 0;"><a href="#"
+                                                        style="color: var(--brand-primary); font-size: 12px; font-weight: 500;">Watch
+                                                        Video</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
                 </div>
-                
+
                 <!-- Placeholder Tabs -->
                 <div id="score" class="dashboard-tab" style="display: none;">
                     <div class="row g-4">
@@ -570,45 +574,68 @@
                                     <h3 class="widget-title">Recent Test Scores</h3>
                                 </div>
                                 <div style="display: flex; flex-direction: column; gap: 16px;">
-                                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                                    <div
+                                        style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                                         <div>
                                             <h4 style="margin: 0 0 8px; font-size: 16px;">UPSC Prelims Full Mock 1</h4>
-                                            <div style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
+                                            <div
+                                                style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
                                                 <span><i class="ph ph-calendar-blank"></i> 10 Aug 2026</span>
                                                 <span><i class="ph ph-medal"></i> Rank: 452</span>
                                             </div>
                                         </div>
                                         <div style="text-align: right;">
-                                            <div style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">118 <span style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/ 200</span></div>
-                                            <div style="font-size: 12px; color: var(--accent-achievement); font-weight: 500;">Top 10%</div>
+                                            <div
+                                                style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">
+                                                118 <span
+                                                    style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/
+                                                    200</span></div>
+                                            <div
+                                                style="font-size: 12px; color: var(--accent-achievement); font-weight: 500;">
+                                                Top 10%</div>
                                         </div>
                                     </div>
 
-                                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                                    <div
+                                        style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                                         <div>
                                             <h4 style="margin: 0 0 8px; font-size: 16px;">History Sectional Test 4</h4>
-                                            <div style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
+                                            <div
+                                                style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
                                                 <span><i class="ph ph-calendar-blank"></i> 05 Aug 2026</span>
                                                 <span><i class="ph ph-medal"></i> Rank: 120</span>
                                             </div>
                                         </div>
                                         <div style="text-align: right;">
-                                            <div style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">85 <span style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/ 100</span></div>
-                                            <div style="font-size: 12px; color: var(--accent-achievement); font-weight: 500;">Top 5%</div>
+                                            <div
+                                                style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">
+                                                85 <span
+                                                    style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/
+                                                    100</span></div>
+                                            <div
+                                                style="font-size: 12px; color: var(--accent-achievement); font-weight: 500;">
+                                                Top 5%</div>
                                         </div>
                                     </div>
-                                    
-                                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+
+                                    <div
+                                        style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                                         <div>
                                             <h4 style="margin: 0 0 8px; font-size: 16px;">Economy Sectional Test 2</h4>
-                                            <div style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
+                                            <div
+                                                style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
                                                 <span><i class="ph ph-calendar-blank"></i> 28 Jul 2026</span>
                                                 <span><i class="ph ph-medal"></i> Rank: 310</span>
                                             </div>
                                         </div>
                                         <div style="text-align: right;">
-                                            <div style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">68 <span style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/ 100</span></div>
-                                            <div style="font-size: 12px; color: #f39c12; font-weight: 500;">Needs Improvement</div>
+                                            <div
+                                                style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">
+                                                68 <span
+                                                    style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/
+                                                    100</span></div>
+                                            <div style="font-size: 12px; color: #f39c12; font-weight: 500;">Needs
+                                                Improvement</div>
                                         </div>
                                     </div>
                                 </div>
@@ -622,34 +649,36 @@
                         <div class="widget-header mb-4">
                             <h3 class="widget-title">Topic-Wise Weakness Analysis</h3>
                         </div>
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="premium-card">
-                                <h4 style="margin: 0 0 16px;">Monetary Policy</h4>
-                                <div class="progress-bar" style="margin-bottom: 8px;">
-                                    <div class="progress-fill" style="width: 38%; background: #e74c3c;"></div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="premium-card">
+                                    <h4 style="margin: 0 0 16px;">Monetary Policy</h4>
+                                    <div class="progress-bar" style="margin-bottom: 8px;">
+                                        <div class="progress-fill" style="width: 38%; background: #e74c3c;"></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: 13px; color: #e74c3c; font-weight: 600;">38%
+                                            Accuracy</span>
+                                        <a href="#" class="btn btn-outline"
+                                            style="padding: 4px 12px; font-size: 12px;">Practice</a>
+                                    </div>
                                 </div>
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <span style="font-size: 13px; color: #e74c3c; font-weight: 600;">38% Accuracy</span>
-                                    <a href="#" class="btn btn-outline"
-                                        style="padding: 4px 12px; font-size: 12px;">Practice</a>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="premium-card">
+                                    <h4 style="margin: 0 0 16px;">Ocean Currents</h4>
+                                    <div class="progress-bar" style="margin-bottom: 8px;">
+                                        <div class="progress-fill" style="width: 52%; background: #f39c12;"></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                                        <span style="font-size: 13px; color: #f39c12; font-weight: 600;">52%
+                                            Accuracy</span>
+                                        <a href="#" class="btn btn-outline"
+                                            style="padding: 4px 12px; font-size: 12px;">Practice</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="premium-card">
-                                <h4 style="margin: 0 0 16px;">Ocean Currents</h4>
-                                <div class="progress-bar" style="margin-bottom: 8px;">
-                                    <div class="progress-fill" style="width: 52%; background: #f39c12;"></div>
-                                </div>
-                                <div style="display: flex; justify-content: space-between; align-items: center;">
-                                    <span style="font-size: 13px; color: #f39c12; font-weight: 600;">52% Accuracy</span>
-                                    <a href="#" class="btn btn-outline"
-                                        style="padding: 4px 12px; font-size: 12px;">Practice</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                     </div>
                 </div>
 
@@ -658,10 +687,12 @@
                         <div class="widget-header mb-4">
                             <h3 class="widget-title">Upcoming Tests</h3>
                         </div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
                             <div>
                                 <h4 style="margin: 0 0 4px;">UPSC Prelims Full Mock 2</h4>
-                                <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">Scheduled for: 15 Aug 2026, 10:00 AM</p>
+                                <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">Scheduled for: 15
+                                    Aug 2026, 10:00 AM</p>
                             </div>
                             <button class="btn btn-primary">Start Test</button>
                         </div>
@@ -673,36 +704,38 @@
                         <div class="widget-header mb-4">
                             <h3 class="widget-title">My Enrolled Courses</h3>
                         </div>
-                    <div class="row g-4">
-                        <div class="col-md-6">
-                            <div class="premium-card">
-                                <div
-                                    style="width: 100%; height: 140px; border-radius: var(--radius-md); background: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=600&auto=format&fit=crop') center/cover; margin-bottom: 16px;">
-                                </div>
-                                <h4 style="margin: 0 0 8px;">UPSC Foundation Batch 2026</h4>
-                                <div class="progress-bar" style="margin-bottom: 8px;">
-                                    <div class="progress-fill" style="width: 65%; background: var(--brand-primary);">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="premium-card">
+                                    <div
+                                        style="width: 100%; height: 140px; border-radius: var(--radius-md); background: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=600&auto=format&fit=crop') center/cover; margin-bottom: 16px;">
                                     </div>
+                                    <h4 style="margin: 0 0 8px;">UPSC Foundation Batch 2026</h4>
+                                    <div class="progress-bar" style="margin-bottom: 8px;">
+                                        <div class="progress-fill"
+                                            style="width: 65%; background: var(--brand-primary);">
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-secondary); text-align: right;">65%
+                                        Completed</div>
                                 </div>
-                                <div style="font-size: 12px; color: var(--text-secondary); text-align: right;">65%
-                                    Completed</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="premium-card">
+                                    <div
+                                        style="width: 100%; height: 140px; border-radius: var(--radius-md); background: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop') center/cover; margin-bottom: 16px;">
+                                    </div>
+                                    <h4 style="margin: 0 0 8px;">CSAT Masterclass</h4>
+                                    <div class="progress-bar" style="margin-bottom: 8px;">
+                                        <div class="progress-fill"
+                                            style="width: 15%; background: var(--brand-primary);">
+                                        </div>
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-secondary); text-align: right;">15%
+                                        Completed</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="premium-card">
-                                <div
-                                    style="width: 100%; height: 140px; border-radius: var(--radius-md); background: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop') center/cover; margin-bottom: 16px;">
-                                </div>
-                                <h4 style="margin: 0 0 8px;">CSAT Masterclass</h4>
-                                <div class="progress-bar" style="margin-bottom: 8px;">
-                                    <div class="progress-fill" style="width: 15%; background: var(--brand-primary);">
-                                    </div>
-                                </div>
-                                <div style="font-size: 12px; color: var(--text-secondary); text-align: right;">15%
-                                    Completed</div>
-                            </div>
-                        </div>
-                    </div>
                     </div>
                 </div>
 

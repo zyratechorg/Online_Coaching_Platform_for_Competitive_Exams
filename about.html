@@ -57,6 +57,10 @@
             height: 100%;
             position: relative;
             overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
         }
 
         .mission-box::before {
@@ -84,6 +88,7 @@
             border: 1px solid var(--border-color);
             transition: all 0.3s;
             text-align: center;
+            height: 100%;
         }
         .value-card h4 {
             font-size: 22px;
@@ -110,6 +115,13 @@
             object-fit: cover;
             filter: grayscale(100%);
             transition: filter 0.4s;
+        }
+
+        @media (max-width: 991.98px) {
+            .leader-img {
+                object-fit: contain !important;
+                background-color: var(--bg-card);
+            }
         }
 
         .leader-card:hover .leader-img {

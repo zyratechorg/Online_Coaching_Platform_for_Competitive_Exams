@@ -250,34 +250,49 @@
 
         /* Responsive specific styles */
         @media (max-width: 991.98px) {
-            .oversized-faculty-card, 
+
+            .oversized-faculty-card,
             .oversized-faculty-card[style*="row-reverse"] {
                 flex-direction: column-reverse !important;
             }
-            .oversized-img-box, .oversized-content {
+
+            .oversized-img-box,
+            .oversized-content {
                 width: 100% !important;
             }
+
+            .oversized-img-box img {
+                height: 350px !important;
+                object-fit: contain !important;
+                background-color: var(--bg-card);
+            }
+
             .mentor-story {
                 flex-direction: column-reverse !important;
                 text-align: center;
                 align-items: center !important;
             }
+
             .mentor-portrait {
                 width: 100% !important;
                 height: 350px !important;
             }
+
             .faculty-action-btns {
                 flex-direction: column;
                 width: 100%;
             }
+
             .faculty-action-btns .btn,
             .mentor-story-content .btn {
                 width: 100%;
                 margin-bottom: 8px;
             }
+
             .mentor-story-content {
                 width: 100%;
             }
+
             .featured-courses-tags {
                 justify-content: center;
             }
@@ -309,16 +324,21 @@
                     <li><a href="results.html">Results</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                     <li><a href="student-dashboard.html">Dashboard</a></li>
-                
-                    <li class="mobile-actions d-xl-none" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
-                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
-                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
-                        <a href="login.html" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
+
+                    <li class="mobile-actions d-xl-none"
+                        style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode"
+                            style="flex: 1;"><i class="ph ph-moon"></i></button>
+                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL"
+                            style="font-size: 14px; flex: 1;">RTL</button>
+                        <a href="login.html" class="btn btn-outline"
+                            style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
                     </li>
                 </ul>
 
                 <div class="nav-actions">
-                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle Dark Mode">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex"
+                        aria-label="Toggle Dark Mode">
                         <i class="ph ph-moon"></i>
                     </button>
                     <button class="btn btn-outline js-rtl-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle RTL"
@@ -326,7 +346,7 @@
                         RTL
                     </button>
                     <a href="login.html" class="btn btn-outline d-none d-xl-flex">Login</a>
-                    
+
                     <button class="btn btn-outline d-xl-none js-mobile-menu-toggle">
                         <i class="ph ph-list"></i>
                     </button>
@@ -467,7 +487,8 @@
                         goal is to make you think like an administrator before you even clear the exam."</p>
 
                     <h4 style="font-size: 16px; margin-bottom: 16px;">Featured Courses</h4>
-                    <div class="featured-courses-tags" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;">
+                    <div class="featured-courses-tags"
+                        style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;">
                         <span
                             style="padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 20px; font-size: 13px;">Comprehensive
                             Polity for Prelims & Mains</span>
