@@ -1,0 +1,22 @@
+/* ==========================================================================
+   PREMIUM ONLINE COACHING PLATFORM - RTL SUPPORT
+   ========================================================================== */
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .btn {
+  /* Example: If there's an icon, adjusting margin */
+}
+
+[dir="rtl"] .premium-nav {
+  /* RTL specific nav adjustments */
+}
+
+/* Dashboard Sidebar RTL */
+[dir="rtl"] .dashboard-sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
