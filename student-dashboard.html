@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RankEd Performance Cockpit</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background-color: var(--bg-secondary);
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .dashboard-sidebar {
+            width: 260px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: var(--space-3);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sidebar-menu {
+            padding: var(--space-2);
+            flex-grow: 1;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--text-secondary);
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-link:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .sidebar-link.active {
+            background: rgba(49, 87, 213, 0.1);
+            color: var(--brand-primary);
+        }
+
+        /* Main Content */
+        .dashboard-main {
+            flex-grow: 1;
+            margin-left: 260px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: var(--space-3) var(--space-4);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            width: 100%;
+        }
+
+        .dashboard-content {
+            padding: var(--space-4);
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .stat-card {
+            padding: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            height: 100%;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            font-family: var(--font-display);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        /* Widget Layouts */
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-3);
+        }
+
+        .widget-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Progress Item */
+        .progress-item {
+            margin-bottom: 16px;
+        }
+
+        .progress-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-secondary);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* Responsive Overrides */
+        @media (max-width: 1199.98px) {
+            .dashboard-sidebar {
+                position: absolute;
+                top: 73px;
+                left: 0;
+                right: 0;
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 80;
+                max-height: calc(100vh - 73px);
+                overflow-y: auto;
+            }
+
+            .dashboard-sidebar.mobile-open {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .sidebar-header {
+                display: none;
+            }
+
+            .dashboard-main {
+                margin-left: 0;
+            }
+
+            .dashboard-header {
+                z-index: 90;
+                position: relative;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <a href="index.html"
+                    style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); display: flex; align-items: center; gap: 8px;">
+                    <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                    <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                </a>
+                <button class="btn btn-outline d-lg-none js-sidebar-toggle" style="padding: 4px 8px;"><i
+                        class="ph ph-x"></i></button>
+            </div>
+
+            <div class="sidebar-menu">
+                <div
+                    style="font-size: 11px; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; letter-spacing: 1px; margin: 16px 16px 8px;">
+                    Analysis</div>
+                <a href="#overview" class="sidebar-link active" onclick="switchTab('overview', this)"><i
+                        class="ph ph-squares-four"></i> Overview</a>
+                <a href="#score" class="sidebar-link" onclick="switchTab('score', this)"><i
+                        class="ph ph-chart-line-up"></i> Score Analysis</a>
+                <a href="#weak" class="sidebar-link" onclick="switchTab('weak', this)"><i class="ph ph-target"></i> Weak
+                    Areas</a>
+
+                <div
+                    style="font-size: 11px; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; letter-spacing: 1px; margin: 24px 16px 8px;">
+                    Practice</div>
+                <a href="#mock" class="sidebar-link" onclick="switchTab('mock', this)"><i class="ph ph-exam"></i> Mock
+                    Tests</a>
+                <a href="#courses" class="sidebar-link" onclick="switchTab('courses', this)"><i
+                        class="ph ph-video-camera"></i> My Courses</a>
+
+                <div
+                    style="font-size: 11px; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; letter-spacing: 1px; margin: 24px 16px 8px;">
+                    Account</div>
+                <a href="#profile" class="sidebar-link" onclick="switchTab('profile', this)"><i class="ph ph-user"></i>
+                    Profile</a>
+            </div>
+
+            <div style="padding: 16px; border-top: 1px solid var(--border-color);">
+                <div class="d-xl-none" style="display: flex; gap: 8px; margin-bottom: 16px;">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
+                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
+                </div>
+                <a href="index.html" class="sidebar-link" style="color: #dc3545;"><i class="ph ph-sign-out"></i>
+                    Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="index.html" class="d-xl-none"
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </a>
+                    <div class="d-none d-xl-block">
+                        <h2 style="font-size: 20px; margin: 0;">Good Morning, Rahul</h2>
+                        <div style="font-size: 13px; color: var(--brand-secondary); font-weight: 500;">Your preparation
+                            is 68% on track.</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex"
+                        style="border-radius: 50%;"><i class="ph ph-moon"></i></button>
+                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn d-none d-xl-flex"
+                        style="border-radius: 50%; font-size: 11px;">RTL</button>
+                    <button class="btn btn-outline" style="padding: 8px; border-radius: 50%; position: relative;">
+                        <i class="ph ph-bell"></i>
+                        <span
+                            style="position: absolute; top: -2px; right: -2px; width: 10px; height: 10px; background: #dc3545; border-radius: 50%;"></span>
+                    </button>
+                    <div
+                        style="width: 40px; height: 40px; border-radius: 50%; background-image: url('https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=100&auto=format&fit=crop'); background-size: cover; border: 2px solid var(--brand-primary); cursor: pointer;">
+                    </div>
+                    <button class="btn btn-outline d-xl-none js-sidebar-toggle" style="padding: 8px;"><i
+                            class="ph ph-list"></i></button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Overview Tab -->
+                <div id="overview" class="dashboard-tab">
+                    <!-- Top Stats -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="premium-card stat-card">
+                                <div class="stat-icon"
+                                    style="background: rgba(49, 87, 213, 0.1); color: var(--brand-primary);"><i
+                                        class="ph ph-medal"></i></div>
+                                <div>
+                                    <div class="stat-value">124</div>
+                                    <div class="stat-label">Current Rank (All India)</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="premium-card stat-card">
+                                <div class="stat-icon"
+                                    style="background: rgba(245, 166, 35, 0.1); color: var(--accent-performance);"><i
+                                        class="ph ph-fire"></i></div>
+                                <div>
+                                    <div class="stat-value">14 Days</div>
+                                    <div class="stat-label">Study Streak</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="premium-card stat-card">
+                                <div class="stat-icon"
+                                    style="background: rgba(24, 169, 153, 0.1); color: var(--brand-secondary);"><i
+                                        class="ph ph-exam"></i></div>
+                                <div>
+                                    <div class="stat-value">28</div>
+                                    <div class="stat-label">Tests Completed</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-sm-6">
+                            <div class="premium-card stat-card">
+                                <div class="stat-icon"
+                                    style="background: rgba(124, 92, 252, 0.1); color: var(--accent-achievement);"><i
+                                        class="ph ph-chart-polar"></i></div>
+                                <div>
+                                    <div class="stat-value">118.5</div>
+                                    <div class="stat-label">Average Score</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Performance Overview Chart -->
+                        <div class="col-lg-8">
+                            <div class="premium-card" style="height: 100%;">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Performance Overview</h3>
+                                    <select
+                                        style="padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary);">
+                                        <option>Last 5 Tests</option>
+                                        <option>Last 10 Tests</option>
+                                        <option>All Time</option>
+                                    </select>
+                                </div>
+                                <div style="height: 250px;">
+                                    <canvas id="performanceChart"></canvas>
+                                </div>
+
+                                <div
+                                    style="display: flex; justify-content: space-between; border-top: 1px solid var(--border-color); margin-top: 16px; padding-top: 16px;">
+                                    <div
+                                        style="text-align: center; flex: 1; border-right: 1px solid var(--border-color);">
+                                        <div style="font-size: 12px; color: var(--text-secondary);">Avg. Accuracy</div>
+                                        <div style="font-weight: 600; font-size: 18px; color: var(--brand-secondary);">
+                                            84%</div>
+                                    </div>
+                                    <div
+                                        style="text-align: center; flex: 1; border-right: 1px solid var(--border-color);">
+                                        <div style="font-size: 12px; color: var(--text-secondary);">Avg. Speed</div>
+                                        <div style="font-weight: 600; font-size: 18px;">42s/Q</div>
+                                    </div>
+                                    <div style="text-align: center; flex: 1;">
+                                        <div style="font-size: 12px; color: var(--text-secondary);">Percentile</div>
+                                        <div
+                                            style="font-weight: 600; font-size: 18px; color: var(--accent-achievement);">
+                                            98.4</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Today's Preparation -->
+                        <div class="col-lg-4">
+                            <div class="premium-card" style="height: 100%;">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Today's Targets</h3>
+                                </div>
+
+                                <div style="display: flex; flex-direction: column; gap: 12px;">
+                                    <div
+                                        style="display: flex; gap: 12px; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary);">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: 8px; background: rgba(49, 87, 213, 0.1); color: var(--brand-primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                            <i class="ph ph-video-camera"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600; font-size: 14px;">Next Lesson</div>
+                                            <div style="font-size: 12px; color: var(--text-secondary);">Indian Polity:
+                                                Fundamental Rights</div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="display: flex; gap: 12px; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary);">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: 8px; background: rgba(245, 166, 35, 0.1); color: var(--accent-performance); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                            <i class="ph ph-exam"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600; font-size: 14px;">Upcoming Test</div>
+                                            <div style="font-size: 12px; color: var(--text-secondary);">UPSC Prelims
+                                                Sectional: History</div>
+                                            <div
+                                                style="font-size: 11px; color: var(--accent-performance); margin-top: 4px;">
+                                                <i class="ph ph-clock"></i> Due in 4 hours
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div
+                                        style="display: flex; gap: 12px; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: var(--bg-secondary);">
+                                        <div
+                                            style="width: 40px; height: 40px; border-radius: 8px; background: rgba(24, 169, 153, 0.1); color: var(--brand-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                            <i class="ph ph-book-open"></i>
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600; font-size: 14px;">Revision Task</div>
+                                            <div style="font-size: 12px; color: var(--text-secondary);">Probability
+                                                Formulas</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Subject Performance -->
+                        <div class="col-lg-6">
+                            <div class="premium-card">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Subject Performance</h3>
+                                    <a href="score-analysis.html" style="font-size: 13px; font-weight: 500;">Details</a>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-item-header">
+                                        <span>History & Culture</span>
+                                        <span style="font-weight: 600; color: var(--brand-secondary);">88%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            style="width: 88%; background: var(--brand-secondary);"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-item-header">
+                                        <span>Indian Polity</span>
+                                        <span style="font-weight: 600; color: var(--brand-primary);">75%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill"
+                                            style="width: 75%; background: var(--brand-primary);"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item">
+                                    <div class="progress-item-header">
+                                        <span>Geography</span>
+                                        <span style="font-weight: 600; color: #f39c12;">62%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 62%; background: #f39c12;"></div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-item mb-0">
+                                    <div class="progress-item-header">
+                                        <span>Economy</span>
+                                        <span style="font-weight: 600; color: #e74c3c;">45%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 45%; background: #e74c3c;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weak Area Analysis -->
+                        <div class="col-lg-6">
+                            <div class="premium-card">
+                                <div class="widget-header">
+                                    <h3 class="widget-title">Actionable Insights</h3>
+                                    <a href="weak-areas.html" style="font-size: 13px; font-weight: 500;">View All</a>
+                                </div>
+
+                                <div style="width: 100%; overflow-x: auto; border-radius: 8px;">
+                                    <table style="width: 100%; min-width: 600px; text-align: left; border-collapse: collapse; font-size: 14px; white-space: nowrap;">
+                                        <thead>
+                                            <tr style="border-bottom: 1px solid var(--border-color);">
+                                                <th
+                                                    style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
+                                                    Topic (Weakness)</th>
+                                            <th
+                                                style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
+                                                Accuracy</th>
+                                            <th
+                                                style="padding-bottom: 8px; color: var(--text-secondary); font-weight: 500;">
+                                                Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="border-bottom: 1px solid var(--border-color);">
+                                            <td style="padding: 12px 0; font-weight: 500;">Monetary Policy</td>
+                                            <td style="padding: 12px 0; color: #e74c3c; font-weight: 600;">38%</td>
+                                            <td style="padding: 12px 0;"><a href="mock-tests.html"
+                                                    class="btn btn-outline"
+                                                    style="padding: 4px 12px; font-size: 12px;">Practice</a></td>
+                                        </tr>
+                                        <tr style="border-bottom: 1px solid var(--border-color);">
+                                            <td style="padding: 12px 0; font-weight: 500;">Ocean Currents</td>
+                                            <td style="padding: 12px 0; color: #f39c12; font-weight: 600;">52%</td>
+                                            <td style="padding: 12px 0;"><a href="mock-tests.html"
+                                                    class="btn btn-outline"
+                                                    style="padding: 4px 12px; font-size: 12px;">Practice</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 12px 0; font-weight: 500;">Fundamental Duties</td>
+                                            <td style="padding: 12px 0; color: #f39c12; font-weight: 600;">58%</td>
+                                            <td style="padding: 12px 0;"><a href="#"
+                                                    style="color: var(--brand-primary); font-size: 12px; font-weight: 500;">Watch
+                                                    Video</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+                
+                <!-- Placeholder Tabs -->
+                <div id="score" class="dashboard-tab" style="display: none;">
+                    <div class="row g-4">
+                        <div class="col-lg-12">
+                            <div class="premium-card">
+                                <div class="widget-header mb-4">
+                                    <h3 class="widget-title">Recent Test Scores</h3>
+                                </div>
+                                <div style="display: flex; flex-direction: column; gap: 16px;">
+                                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                                        <div>
+                                            <h4 style="margin: 0 0 8px; font-size: 16px;">UPSC Prelims Full Mock 1</h4>
+                                            <div style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
+                                                <span><i class="ph ph-calendar-blank"></i> 10 Aug 2026</span>
+                                                <span><i class="ph ph-medal"></i> Rank: 452</span>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">118 <span style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/ 200</span></div>
+                                            <div style="font-size: 12px; color: var(--accent-achievement); font-weight: 500;">Top 10%</div>
+                                        </div>
+                                    </div>
+
+                                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                                        <div>
+                                            <h4 style="margin: 0 0 8px; font-size: 16px;">History Sectional Test 4</h4>
+                                            <div style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
+                                                <span><i class="ph ph-calendar-blank"></i> 05 Aug 2026</span>
+                                                <span><i class="ph ph-medal"></i> Rank: 120</span>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">85 <span style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/ 100</span></div>
+                                            <div style="font-size: 12px; color: var(--accent-achievement); font-weight: 500;">Top 5%</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-secondary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                                        <div>
+                                            <h4 style="margin: 0 0 8px; font-size: 16px;">Economy Sectional Test 2</h4>
+                                            <div style="font-size: 13px; color: var(--text-secondary); display: flex; gap: 16px; align-items: center;">
+                                                <span><i class="ph ph-calendar-blank"></i> 28 Jul 2026</span>
+                                                <span><i class="ph ph-medal"></i> Rank: 310</span>
+                                            </div>
+                                        </div>
+                                        <div style="text-align: right;">
+                                            <div style="font-size: 20px; font-weight: 700; color: var(--brand-primary);">68 <span style="font-size: 14px; color: var(--text-secondary); font-weight: 500;">/ 100</span></div>
+                                            <div style="font-size: 12px; color: #f39c12; font-weight: 500;">Needs Improvement</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="weak" class="dashboard-tab" style="display: none;">
+                    <div class="premium-card">
+                        <div class="widget-header mb-4">
+                            <h3 class="widget-title">Topic-Wise Weakness Analysis</h3>
+                        </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="premium-card">
+                                <h4 style="margin: 0 0 16px;">Monetary Policy</h4>
+                                <div class="progress-bar" style="margin-bottom: 8px;">
+                                    <div class="progress-fill" style="width: 38%; background: #e74c3c;"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 13px; color: #e74c3c; font-weight: 600;">38% Accuracy</span>
+                                    <a href="#" class="btn btn-outline"
+                                        style="padding: 4px 12px; font-size: 12px;">Practice</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="premium-card">
+                                <h4 style="margin: 0 0 16px;">Ocean Currents</h4>
+                                <div class="progress-bar" style="margin-bottom: 8px;">
+                                    <div class="progress-fill" style="width: 52%; background: #f39c12;"></div>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span style="font-size: 13px; color: #f39c12; font-weight: 600;">52% Accuracy</span>
+                                    <a href="#" class="btn btn-outline"
+                                        style="padding: 4px 12px; font-size: 12px;">Practice</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div id="mock" class="dashboard-tab" style="display: none;">
+                    <div class="premium-card mb-4">
+                        <div class="widget-header mb-4">
+                            <h3 class="widget-title">Upcoming Tests</h3>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+                            <div>
+                                <h4 style="margin: 0 0 4px;">UPSC Prelims Full Mock 2</h4>
+                                <p style="margin: 0; font-size: 13px; color: var(--text-secondary);">Scheduled for: 15 Aug 2026, 10:00 AM</p>
+                            </div>
+                            <button class="btn btn-primary">Start Test</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="courses" class="dashboard-tab" style="display: none;">
+                    <div class="premium-card">
+                        <div class="widget-header mb-4">
+                            <h3 class="widget-title">My Enrolled Courses</h3>
+                        </div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="premium-card">
+                                <div
+                                    style="width: 100%; height: 140px; border-radius: var(--radius-md); background: url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=600&auto=format&fit=crop') center/cover; margin-bottom: 16px;">
+                                </div>
+                                <h4 style="margin: 0 0 8px;">UPSC Foundation Batch 2026</h4>
+                                <div class="progress-bar" style="margin-bottom: 8px;">
+                                    <div class="progress-fill" style="width: 65%; background: var(--brand-primary);">
+                                    </div>
+                                </div>
+                                <div style="font-size: 12px; color: var(--text-secondary); text-align: right;">65%
+                                    Completed</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="premium-card">
+                                <div
+                                    style="width: 100%; height: 140px; border-radius: var(--radius-md); background: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=600&auto=format&fit=crop') center/cover; margin-bottom: 16px;">
+                                </div>
+                                <h4 style="margin: 0 0 8px;">CSAT Masterclass</h4>
+                                <div class="progress-bar" style="margin-bottom: 8px;">
+                                    <div class="progress-fill" style="width: 15%; background: var(--brand-primary);">
+                                    </div>
+                                </div>
+                                <div style="font-size: 12px; color: var(--text-secondary); text-align: right;">15%
+                                    Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+
+                <div id="profile" class="dashboard-tab" style="display: none;">
+                    <div class="premium-card">
+                        <div
+                            style="display: flex; align-items: center; gap: 24px; margin-bottom: 32px; flex-wrap: wrap;">
+                            <div
+                                style="width: 80px; height: 80px; border-radius: 50%; background-image: url('https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?q=80&w=200&auto=format&fit=crop'); background-size: cover; border: 3px solid var(--brand-primary);">
+                            </div>
+                            <div>
+                                <h3 style="margin: 0 0 4px;">Rahul Sharma</h3>
+                                <p style="margin: 0; color: var(--text-secondary);">rahul.s@example.com</p>
+                            </div>
+                            <button class="btn btn-outline" style="margin-left: auto;">Edit Profile</button>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <label
+                                    style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; color: var(--text-secondary);">Full
+                                    Name</label>
+                                <input type="text" class="form-control" value="Rahul Sharma" readonly
+                                    style="background: var(--bg-secondary); cursor: not-allowed;">
+                            </div>
+                            <div class="col-md-6">
+                                <label
+                                    style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px; color: var(--text-secondary);">Phone
+                                    Number</label>
+                                <input type="text" class="form-control" value="+91 98765 43210" readonly
+                                    style="background: var(--bg-secondary); cursor: not-allowed;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top js-scroll-top" aria-label="Scroll to top">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+    <script>
+        function switchTab(tabId, element) {
+            // Update active link
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (element) element.classList.add('active');
+
+            // Show active tab
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            const selectedTab = document.getElementById(tabId);
+            if (selectedTab) selectedTab.style.display = 'block';
+
+            // Close mobile menu if open
+            const sidebar = document.querySelector('.dashboard-sidebar');
+            if (sidebar && sidebar.classList.contains('mobile-open')) {
+                sidebar.classList.remove('mobile-open');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebarToggles = document.querySelectorAll('.js-sidebar-toggle');
+            const sidebar = document.querySelector('.dashboard-sidebar');
+
+            sidebarToggles.forEach(toggle => {
+                toggle.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    if (sidebar) sidebar.classList.toggle('mobile-open');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Series - RankEd Premium Coaching</title>
+    <meta name="description"
+        content="Learn about RankEd, our mission, and the team behind India's most advanced competitive exam preparation platform.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Page Specific Styles: Test Series Page */
+
+        /* Hero Section */
+        .ts-hero-premium {
+            padding: calc(var(--space-8) * 3) 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .ts-interface-preview {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-4);
+            backdrop-filter: blur(10px);
+            position: relative;
+            transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            box-shadow: -20px 20px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.5s;
+        }
+
+        .ts-interface-preview:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .ts-timer {
+            font-family: monospace;
+            font-size: 24px;
+            color: #FF5252;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 8px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-bottom: 16px;
+            animation: pulse-timer 1s infinite;
+        }
+
+        @keyframes pulse-timer {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Section 1: Categories */
+        .ts-cat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            height: 100%;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ts-cat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--brand-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .ts-cat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+        }
+
+        /* Section 2: Featured Tests */
+        .product-test-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-test-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .ptc-header {
+            padding: var(--space-4);
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .ptc-body {
+            padding: var(--space-4);
+            flex-grow: 1;
+        }
+
+        .ptc-meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .ptc-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Section 3: Test Experience */
+        .exp-path {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            position: relative;
+        }
+
+        .exp-path::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .exp-step {
+            display: flex;
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .exp-dot {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-card);
+            border: 2px solid var(--brand-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--brand-primary);
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 0 0 4px var(--bg-secondary);
+        }
+
+        /* Section 4: Analytics */
+        .dashboard-preview {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--space-5);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .dash-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 10px solid var(--brand-primary);
+            border-top-color: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0 auto 24px;
+            transform: rotate(45deg);
+        }
+
+        .dash-circle span {
+            transform: rotate(-45deg);
+        }
+
+        /* Section 5: Why Us */
+        .editorial-feature {
+            display: flex;
+            gap: var(--space-4);
+            margin-bottom: var(--space-5);
+            align-items: flex-start;
+        }
+
+        .editorial-feature:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Navigation styling specifics */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-3);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="premium-nav">
+        <div class="container-fluid px-4">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html"
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </a>
+                </div>
+
+                <ul class="nav-links js-nav-menu d-none d-xl-flex">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="home-2.html">Home 2</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="test-series.html" style="color: var(--brand-primary);">Test Series</a></li>
+                    <li><a href="faculty.html">Faculty</a></li>
+                    <li><a href="results.html">Results</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                
+                    <li class="mobile-actions d-xl-none" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
+                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
+                        <a href="login.html" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
+                    </li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon"></i>
+                    </button>
+                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle RTL"
+                        style="font-size: 14px;">
+                        RTL
+                    </button>
+                    <a href="login.html" class="btn btn-outline d-none d-xl-flex">Login</a>
+                    
+                    <button class="btn btn-outline d-xl-none js-mobile-menu-toggle">
+                        <i class="ph ph-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="ts-hero-premium text-center" style="text-align: center;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div
+                        style="display: inline-block; padding: 6px 16px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(4px); color: #ffffff; border-radius: 20px; font-weight: 600; font-size: 14px; margin-bottom: var(--space-3); border: 1px solid rgba(255,255,255,0.2);">
+                        RankEd Testing Engine</div>
+                    <h1 style="margin-bottom: 16px; font-size: 48px; color: #ffffff;">Practice Like <span
+                            style="color: var(--brand-primary);">The Real Exam</span></h1>
+                    <p style="font-size: 18px; color: rgba(255, 255, 255, 0.9) !important; margin-bottom: 32px;">
+                        Practice
+                        with realistic mock tests designed to measure accuracy, speed, strategy, and overall exam
+                        readiness.</p>
+                    <a href="#featured-tests" class="btn btn-primary"
+                        style="padding: 14px 32px; font-size: 16px;">Explore Test Series</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: TEST CATEGORIES -->
+    <section class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: var(--space-5);">Precision Testing Formats</h2>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="ts-cat-card" style="border-top: 4px solid var(--brand-primary);">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=400&auto=format&fit=crop"
+                            style="width: 100%; height: 220px; object-fit: cover;" alt="Full-Length Mocks">
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 8px;">Full-Length Mocks</h4>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Exact replica of the
+                                real
+                                exam pattern, difficulty, and duration to build stamina.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="ts-cat-card" style="border-top: 4px solid var(--accent-success);">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=400&auto=format&fit=crop"
+                            style="width: 100%; height: 220px; object-fit: cover;" alt="Subject Tests">
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 8px;">Subject Tests</h4>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Target individual
+                                subjects
+                                like Polity, Quant, or Physics to gauge specific strengths.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="ts-cat-card" style="border-top: 4px solid var(--accent-warning);">
+                        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=400&auto=format&fit=crop"
+                            style="width: 100%; height: 220px; object-fit: cover;" alt="Topic-Wise Tests">
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 8px;">Topic-Wise Tests</h4>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Micro-level testing for
+                                chapters like 'Time & Work' or 'Fundamental Rights'.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="ts-cat-card" style="border-top: 4px solid var(--text-primary);">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?q=80&w=400&auto=format&fit=crop"
+                            style="width: 100%; height: 220px; object-fit: cover;" alt="Previous Year Papers">
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 8px;">Previous Year Papers</h4>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Attempt past 10 years'
+                                actual papers in a timed environment.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="ts-cat-card" style="border-top: 4px solid var(--text-primary);">
+                        <img src="https://images.unsplash.com/photo-1509228468518-180dd4864904?q=80&w=400&auto=format&fit=crop"
+                            style="width: 100%; height: 220px; object-fit: cover;" alt="Sectional Tests">
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 8px;">Sectional Tests</h4>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Focus on improving
+                                sectional cutoffs and time management.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="ts-cat-card" style="border-top: 4px solid var(--text-primary);">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=400&auto=format&fit=crop"
+                            style="width: 100%; height: 220px; object-fit: cover;" alt="Daily Practice">
+                        <div style="padding: var(--space-4);">
+                            <h4 style="margin-bottom: 8px;">Daily Practice (DPPs)</h4>
+                            <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Short 15-minute daily
+                                quizzes to keep your mind sharp and active.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: FEATURED TEST SERIES -->
+    <section id="featured-tests" class="section-padding">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: var(--space-5);">Featured Test Series</h2>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Product Card 1 -->
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="product-test-card">
+                        <div class="ptc-header">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                                <span
+                                    style="background: rgba(49, 87, 213, 0.1); color: var(--brand-primary); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">UPSC
+                                    CSE</span>
+                                <span style="color: var(--text-secondary); font-size: 12px;"><i
+                                        class="ph-fill ph-users"></i> 45k+ Attempted</span>
+                            </div>
+                            <h3 style="font-size: 20px; margin: 0;">UPSC Prelims Abhyaas 2025</h3>
+                        </div>
+                        <div class="ptc-body">
+                            <div class="ptc-meta-grid">
+                                <div class="ptc-meta-item"><i class="ph ph-files"></i> 35 Total Tests</div>
+                                <div class="ptc-meta-item"><i class="ph ph-question"></i> 3500 Questions</div>
+                                <div class="ptc-meta-item"><i class="ph ph-clock"></i> 2 Hrs / Test</div>
+                                <div class="ptc-meta-item"><i class="ph ph-translate"></i> Eng / Hindi</div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-top: 1px dashed var(--border-color); padding-top: 16px;">
+                                <div>
+                                    <div
+                                        style="font-size: 12px; color: var(--text-secondary); text-decoration: line-through;">
+                                        ?2,999</div>
+                                    <div style="font-size: 20px; font-weight: 700;">?1,499</div>
+                                </div>
+                                <button class="btn btn-primary" style="padding: 8px 16px;">View Series</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 2 -->
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="product-test-card">
+                        <div class="ptc-header">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                                <span
+                                    style="background: rgba(40, 167, 69, 0.1); color: var(--accent-success); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">SSC
+                                    CGL</span>
+                                <span style="color: var(--text-secondary); font-size: 12px;"><i
+                                        class="ph-fill ph-users"></i> 82k+ Attempted</span>
+                            </div>
+                            <h3 style="font-size: 20px; margin: 0;">SSC CGL Tier 1 & 2 Master</h3>
+                        </div>
+                        <div class="ptc-body">
+                            <div class="ptc-meta-grid">
+                                <div class="ptc-meta-item"><i class="ph ph-files"></i> 120 Total Tests</div>
+                                <div class="ptc-meta-item"><i class="ph ph-question"></i> 12,000 Questions</div>
+                                <div class="ptc-meta-item"><i class="ph ph-clock"></i> 1-2 Hrs / Test</div>
+                                <div class="ptc-meta-item"><i class="ph ph-translate"></i> Eng / Hindi</div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-top: 1px dashed var(--border-color); padding-top: 16px;">
+                                <div>
+                                    <div
+                                        style="font-size: 12px; color: var(--text-secondary); text-decoration: line-through;">
+                                        ?1,499</div>
+                                    <div style="font-size: 20px; font-weight: 700;">?499</div>
+                                </div>
+                                <button class="btn btn-primary" style="padding: 8px 16px;">View Series</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Card 3 -->
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="product-test-card">
+                        <div class="ptc-header">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                                <span
+                                    style="background: rgba(255, 193, 7, 0.1); color: var(--accent-warning); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: 600;">Banking</span>
+                                <span style="color: var(--text-secondary); font-size: 12px;"><i
+                                        class="ph-fill ph-users"></i> 65k+ Attempted</span>
+                            </div>
+                            <h3 style="font-size: 20px; margin: 0;">IBPS PO Prelims Booster</h3>
+                        </div>
+                        <div class="ptc-body">
+                            <div class="ptc-meta-grid">
+                                <div class="ptc-meta-item"><i class="ph ph-files"></i> 50 Total Tests</div>
+                                <div class="ptc-meta-item"><i class="ph ph-question"></i> 5,000 Questions</div>
+                                <div class="ptc-meta-item"><i class="ph ph-clock"></i> 1 Hr / Test</div>
+                                <div class="ptc-meta-item"><i class="ph ph-translate"></i> Eng / Hindi</div>
+                            </div>
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-top: 1px dashed var(--border-color); padding-top: 16px;">
+                                <div>
+                                    <div
+                                        style="font-size: 12px; color: var(--text-secondary); text-decoration: line-through;">
+                                        ?999</div>
+                                    <div style="font-size: 20px; font-weight: 700;">?399</div>
+                                </div>
+                                <button class="btn btn-primary" style="padding: 8px 16px;">View Series</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-outline">Explore All 50+ Test Series</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE TEST EXPERIENCE & 4: ANALYTICS (Combined visually) -->
+    <section class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5">
+                    <h2 style="margin-bottom: 32px;">The Complete Testing Lifecycle</h2>
+
+                    <div class="exp-path">
+                        <div class="exp-step">
+                            <div class="exp-dot">1</div>
+                            <div>
+                                <h4 style="margin-bottom: 4px; font-size: 18px;">Choose Test</h4>
+                                <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Select from
+                                    full-length, sectional, or topic-wise tests based on your preparation stage.</p>
+                            </div>
+                        </div>
+                        <div class="exp-step">
+                            <div class="exp-dot">2</div>
+                            <div>
+                                <h4 style="margin-bottom: 4px; font-size: 18px;">Attempt</h4>
+                                <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Experience a
+                                    flawless, real-exam-like interface designed to build stamina.</p>
+                            </div>
+                        </div>
+                        <div class="exp-step">
+                            <div class="exp-dot" style="background: var(--brand-primary); color: white;">3</div>
+                            <div>
+                                <h4 style="margin-bottom: 4px; font-size: 18px; color: var(--brand-primary);">Analyze
+                                    Dashboard</h4>
+                                <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Get instant
+                                    AI-driven reports on accuracy, speed, and peer comparison.</p>
+                            </div>
+                        </div>
+                        <div class="exp-step">
+                            <div class="exp-dot">4</div>
+                            <div>
+                                <h4 style="margin-bottom: 4px; font-size: 18px;">Identify Weak Areas</h4>
+                                <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Our system
+                                    pinpoints the exact topics dragging your score down.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <!-- Dashboard Preview -->
+                    <div class="dashboard-preview">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+                            <h3 style="margin: 0;">Performance Analytics</h3>
+                            <span
+                                style="background: rgba(40, 167, 69, 0.1); color: var(--accent-success); padding: 4px 12px; border-radius: 4px; font-weight: 600; font-size: 14px;">AIR:
+                                452 / 12,000</span>
+                        </div>
+
+                        <div class="dash-circle">
+                            <span>85%</span>
+                        </div>
+                        <div
+                            style="text-align: center; color: var(--text-secondary); margin-bottom: 32px; font-weight: 600;">
+                            Overall Accuracy</div>
+
+                        <div class="row g-3 text-center">
+                            <div class="col-4">
+                                <div style="padding: 12px; background: var(--bg-secondary); border-radius: 8px;">
+                                    <div style="font-size: 24px; font-weight: 700; color: var(--accent-success);">72
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Correct</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div style="padding: 12px; background: var(--bg-secondary); border-radius: 8px;">
+                                    <div style="font-size: 24px; font-weight: 700; color: var(--accent-danger);">15
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Incorrect</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div style="padding: 12px; background: var(--bg-secondary); border-radius: 8px;">
+                                    <div style="font-size: 24px; font-weight: 700; color: var(--accent-warning);">13
+                                    </div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Skipped</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: WHY OUR TEST SERIES -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: var(--space-5);">Why RankEd Test Series?</h2>
+
+            <div class="row g-5">
+                <div class="col-12 col-lg-6">
+                    <div class="editorial-feature">
+                        <div style="color: var(--brand-primary); font-size: 32px;"><i
+                                class="ph-fill ph-check-circle"></i></div>
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 8px;">Real Exam Pattern</h4>
+                            <p style="color: var(--text-secondary); font-size: 15px;">Our research team updates mock
+                                tests within 24 hours of any official syllabus or pattern change, ensuring you never
+                                practice on outdated models.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-feature">
+                        <div style="color: var(--brand-primary); font-size: 32px;"><i class="ph-fill ph-books"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 8px;">Detailed Solutions</h4>
+                            <p style="color: var(--text-secondary); font-size: 15px;">Every question comes with a
+                                step-by-step written explanation and, for complex problems, a short video solution from
+                                our expert faculty.</p>
+                        </div>
+                    </div>
+
+                    <div class="editorial-feature">
+                        <div style="color: var(--brand-primary); font-size: 32px;"><i class="ph-fill ph-globe"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 18px; margin-bottom: 8px;">All-India Ranking</h4>
+                            <p style="color: var(--text-secondary); font-size: 15px;">Compete with lakhs of serious
+                                aspirants across India. Your AIR on our platform is historically the closest predictor
+                                of your actual exam rank.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=800&auto=format&fit=crop"
+                        style="width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-md);"
+                        alt="Test Preparation">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-card); border-top: 1px solid var(--border-color); padding-top: var(--space-8); padding-bottom: var(--space-4);">
+        <div class="container">
+            <div class="row g-4" style="margin-bottom: var(--space-6);">
+                <div class="col-lg-4 col-md-6">
+                    <div
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); margin-bottom: var(--space-2); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: var(--space-3); max-width: 280px;">A premium digital exam
+                        preparation platform designed to help students turn preparation into measurable results.</p>
+                    <div style="display: flex; gap: 12px; font-size: 20px;" class="footer-social">
+                        <a href="#"><i class="ph ph-x-logo"></i></a>
+                        <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#"><i class="ph ph-youtube-logo"></i></a>
+                        <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Exams</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="#" style="color: var(--text-secondary);">UPSC CSE</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">SSC CGL</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Banking</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">JEE Main</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">NEET UG</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Platform</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="courses.html" style="color: var(--text-secondary);">Courses</a></li>
+                        <li><a href="test-series.html" style="color: var(--text-secondary);">Test Series</a></li>
+                        <li><a href="faculty.html" style="color: var(--text-secondary);">Faculty</a></li>
+                        <li><a href="results.html" style="color: var(--text-secondary);">Results</a></li>
+                        <li><a href="pricing.html" style="color: var(--text-secondary);">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Support</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="contact.html" style="color: var(--text-secondary);">Contact Us</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">FAQ</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Privacy Policy</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                style="border-top: 1px solid var(--border-color); padding-top: var(--space-3); display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-secondary);">
+                <div>&copy; 2026 RankEd Platform. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top js-scroll-top" aria-label="Scroll to top">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

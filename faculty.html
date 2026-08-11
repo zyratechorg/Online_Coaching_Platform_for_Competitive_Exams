@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty - RankEd Premium Coaching</title>
+    <meta name="description"
+        content="Learn about RankEd, our mission, and the team behind India's most advanced competitive exam preparation platform.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        /* Page Specific Styles: Faculty Page */
+
+        .faculty-hero-premium {
+            padding: calc(var(--space-8) * 3) 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .faculty-hero-img-box {
+            position: relative;
+            height: 500px;
+        }
+
+        .faculty-hero-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: bottom;
+            filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+            z-index: 2;
+            position: relative;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--bg-card);
+            padding: 12px 20px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 3;
+            animation: float-faculty 5s ease-in-out infinite;
+        }
+
+        @keyframes float-faculty {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        /* Section 1: Featured Faculty */
+        .oversized-faculty-card {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .oversized-faculty-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .oversized-img-box {
+            width: 45%;
+            position: relative;
+        }
+
+        .oversized-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .oversized-content {
+            width: 55%;
+            padding: var(--space-5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Section 2: Faculty By Subject */
+        .subject-panel {
+            display: block;
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .subject-panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s;
+        }
+
+        .subject-panel:hover img {
+            transform: scale(1.05);
+        }
+
+        .subject-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.2) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: var(--space-4);
+            color: white;
+        }
+
+        .subject-panel h3 {
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        /* Section 3: Teaching Approach */
+        .learning-journey {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            padding: var(--space-4) 0;
+        }
+
+        .journey-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+
+        .journey-step {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            width: 120px;
+        }
+
+        .journey-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-card);
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 0 4px var(--bg-secondary);
+            transition: all 0.3s;
+        }
+
+        .journey-step:hover .journey-icon {
+            background: var(--brand-primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Section 4: Faculty Success */
+        .impact-stat-box {
+            background: var(--bg-card);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--brand-primary);
+        }
+
+        /* Section 5: Meet Mentors */
+        .mentor-story {
+            display: flex;
+            gap: var(--space-5);
+            align-items: flex-start;
+        }
+
+        .mentor-portrait {
+            width: 300px;
+            height: 400px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            box-shadow: var(--shadow-lg);
+            flex-shrink: 0;
+        }
+
+        /* Navigation styling specifics */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-3);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        /* Responsive specific styles */
+        @media (max-width: 991.98px) {
+            .oversized-faculty-card, 
+            .oversized-faculty-card[style*="row-reverse"] {
+                flex-direction: column-reverse !important;
+            }
+            .oversized-img-box, .oversized-content {
+                width: 100% !important;
+            }
+            .mentor-story {
+                flex-direction: column-reverse !important;
+                text-align: center;
+                align-items: center !important;
+            }
+            .mentor-portrait {
+                width: 100% !important;
+                height: 350px !important;
+            }
+            .faculty-action-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+            .faculty-action-btns .btn,
+            .mentor-story-content .btn {
+                width: 100%;
+                margin-bottom: 8px;
+            }
+            .mentor-story-content {
+                width: 100%;
+            }
+            .featured-courses-tags {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="premium-nav">
+        <div class="container-fluid px-4">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html"
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </a>
+                </div>
+
+                <ul class="nav-links js-nav-menu d-none d-xl-flex">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="home-2.html">Home 2</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="test-series.html">Test Series</a></li>
+                    <li><a href="faculty.html" style="color: var(--brand-primary);">Faculty</a></li>
+                    <li><a href="results.html">Results</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                
+                    <li class="mobile-actions d-xl-none" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
+                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
+                        <a href="login.html" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
+                    </li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon"></i>
+                    </button>
+                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle RTL"
+                        style="font-size: 14px;">
+                        RTL
+                    </button>
+                    <a href="login.html" class="btn btn-outline d-none d-xl-flex">Login</a>
+                    
+                    <button class="btn btn-outline d-xl-none js-mobile-menu-toggle">
+                        <i class="ph ph-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="faculty-hero-premium text-center" style="text-align: center;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div
+                        style="display: inline-block; padding: 6px 16px; background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(4px); color: #ffffff; border-radius: 20px; font-weight: 600; font-size: 14px; margin-bottom: var(--space-3); border: 1px solid rgba(255,255,255,0.2);">
+                        RankEd Faculty</div>
+                    <h1 style="margin-bottom: 16px; font-size: 48px; color: #ffffff;">Learn From People Who <span
+                            style="color: var(--brand-primary);">Know The Exam</span></h1>
+                    <p style="font-size: 18px; color: rgba(255, 255, 255, 0.9) !important; margin-bottom: 32px;">Meet
+                        experienced educators who transform complex concepts into clear, exam-focused learning. We don't
+                        just teach; we strategize.</p>
+                    <a href="#featured-faculty" class="btn btn-primary"
+                        style="padding: 14px 32px; font-size: 16px;">Meet Our Educators</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: FEATURED FACULTY -->
+    <section id="featured-faculty" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: var(--space-5);">Featured Faculty</h2>
+
+            <div class="row g-5">
+                <div class="col-12">
+                    <div class="oversized-faculty-card">
+                        <div class="oversized-img-box">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop"
+                                alt="Priya Sharma" style="height: 400px; object-fit: cover; object-position: top;">
+                        </div>
+                        <div class="oversized-content">
+                            <div
+                                style="color: var(--brand-primary); font-weight: 600; font-size: 14px; margin-bottom: 8px;">
+                                Quantitative Aptitude | SSC & Banking</div>
+                            <h3 style="font-size: 32px; margin-bottom: 16px;">Priya Sharma</h3>
+                            <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 24px;">Known for her
+                                'Lightning Fast' calculation tricks. Cleared SSC CGL and IBPS PO back-to-back before
+                                dedicating her life to teaching math in the most intuitive way possible.</p>
+
+                            <div class="row g-3"
+                                style="margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color);">
+                                <div class="col-sm-4">
+                                    <div style="font-size: 24px; font-weight: 700;">8+</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Years Experience</div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div style="font-size: 24px; font-weight: 700;">120k+</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Students Taught</div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div style="font-size: 24px; font-weight: 700;">4.9</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Average Rating</div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 16px;" class="faculty-action-btns">
+                                <a href="courses.html" class="btn btn-primary">View Courses</a>
+                                <a href="#" class="btn btn-outline">Read Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <div class="oversized-faculty-card" style="flex-direction: row-reverse;">
+                        <div class="oversized-img-box">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800&auto=format&fit=crop"
+                                alt="Rajiv Desai" style="height: 400px; object-fit: cover; object-position: top;">
+                        </div>
+                        <div class="oversized-content">
+                            <div
+                                style="color: var(--brand-primary); font-weight: 600; font-size: 14px; margin-bottom: 8px;">
+                                Reasoning Ability | UPSC CSAT & Banking</div>
+                            <h3 style="font-size: 32px; margin-bottom: 16px;">Rajiv Desai</h3>
+                            <p style="color: var(--text-secondary); font-size: 16px; margin-bottom: 24px;">Master of
+                                puzzles and logical deduction. Rajiv simplifies complex reasoning concepts flawlessly,
+                                making even the hardest analytical problems feel like a breeze.</p>
+
+                            <div class="row g-3"
+                                style="margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--border-color);">
+                                <div class="col-sm-4">
+                                    <div style="font-size: 24px; font-weight: 700;">10+</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Years Experience</div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div style="font-size: 24px; font-weight: 700;">85k+</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Students Taught</div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div style="font-size: 24px; font-weight: 700;">4.8</div>
+                                    <div style="font-size: 12px; color: var(--text-secondary);">Average Rating</div>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 16px;" class="faculty-action-btns">
+                                <a href="courses.html" class="btn btn-primary">View Courses</a>
+                                <a href="#" class="btn btn-outline">Read Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- SECTION 5: MEET YOUR MENTORS -->
+    <section class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="text-center" style="margin-bottom: var(--space-5);">Meet Your Mentors</h2>
+
+            <div class="mentor-story"
+                style="background: var(--bg-card); padding: var(--space-5); border-radius: var(--radius-lg); border: 1px solid var(--border-color); flex-wrap: wrap;">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=600&auto=format&fit=crop"
+                    class="mentor-portrait" alt="Dr. Alok Kumar">
+                <div class="mentor-story-content" style="flex: 1; min-width: 300px;">
+                    <div
+                        style="display: inline-block; padding: 4px 12px; background: rgba(49, 87, 213, 0.1); color: var(--brand-primary); border-radius: 20px; font-weight: 600; font-size: 12px; margin-bottom: 16px;">
+                        UPSC History & Polity</div>
+                    <h3 style="font-size: 32px; margin-bottom: 8px;">Dr. Alok Kumar</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 24px;">Ex-IAS Officer (2008 Batch) | Ph.D. in
+                        Political Science</p>
+
+                    <h4 style="font-size: 16px; margin-bottom: 8px;">Teaching Philosophy</h4>
+                    <p style="font-size: 15px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px;">
+                        "History is not about memorizing dates; it's about understanding the cause and effect of human
+                        decisions. Polity is not about articles; it's about understanding how society governs itself. My
+                        goal is to make you think like an administrator before you even clear the exam."</p>
+
+                    <h4 style="font-size: 16px; margin-bottom: 16px;">Featured Courses</h4>
+                    <div class="featured-courses-tags" style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;">
+                        <span
+                            style="padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 20px; font-size: 13px;">Comprehensive
+                            Polity for Prelims & Mains</span>
+                        <span
+                            style="padding: 8px 16px; border: 1px solid var(--border-color); border-radius: 20px; font-size: 13px;">Modern
+                            Indian History Blueprint</span>
+                    </div>
+
+                    <a href="courses.html" class="btn btn-primary" style="padding: 12px 24px;">Explore Faculty
+                        Courses</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        style="background: var(--bg-card); border-top: 1px solid var(--border-color); padding-top: var(--space-8); padding-bottom: var(--space-4);">
+        <div class="container">
+            <div class="row g-4" style="margin-bottom: var(--space-6);">
+                <div class="col-lg-4 col-md-6">
+                    <div
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); margin-bottom: var(--space-2); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: var(--space-3); max-width: 280px;">A premium digital exam
+                        preparation platform designed to help students turn preparation into measurable results.</p>
+                    <div style="display: flex; gap: 12px; font-size: 20px;" class="footer-social">
+                        <a href="#"><i class="ph ph-x-logo"></i></a>
+                        <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#"><i class="ph ph-youtube-logo"></i></a>
+                        <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Exams</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="#" style="color: var(--text-secondary);">UPSC CSE</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">SSC CGL</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Banking</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">JEE Main</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">NEET UG</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Platform</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="courses.html" style="color: var(--text-secondary);">Courses</a></li>
+                        <li><a href="test-series.html" style="color: var(--text-secondary);">Test Series</a></li>
+                        <li><a href="faculty.html" style="color: var(--text-secondary);">Faculty</a></li>
+                        <li><a href="results.html" style="color: var(--text-secondary);">Results</a></li>
+                        <li><a href="pricing.html" style="color: var(--text-secondary);">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Support</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="contact.html" style="color: var(--text-secondary);">Contact Us</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">FAQ</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Privacy Policy</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                style="border-top: 1px solid var(--border-color); padding-top: var(--space-3); display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-secondary);">
+                <div>&copy; 2026 RankEd Platform. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top js-scroll-top" aria-label="Scroll to top">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

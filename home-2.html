@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RankEd - From Preparation to Performance</title>
+    <meta name="description"
+        content="Discover your true potential with RankEd's premium competitive exam preparation platform.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap-grid.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="stylesheet" href="assets/css/rtl.css">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Specific Styles for home-2.html */
+        .home-hero-premium {
+            padding: calc(var(--space-8) * 3) 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .faculty-card {
+            text-align: center;
+        }
+
+        .faculty-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 16px;
+            border: 4px solid var(--bg-card);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Alternate Section backgrounds */
+        .section-alt {
+            background-color: var(--bg-secondary);
+        }
+
+        /* Interactive Mock Test visual */
+        .mock-test-visual {
+            background: #172235;
+            border-radius: var(--radius-xl);
+            padding: 2px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        .mock-test-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: calc(var(--radius-xl) - 2px) calc(var(--radius-xl) - 2px) 0 0;
+            display: flex;
+            justify-content: space-between;
+            color: white;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mock-test-body {
+            padding: 32px;
+            color: #AEB9CA;
+        }
+
+
+
+        /* Navigation styling specifics */
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-3);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        @media (max-width: 767.98px) {
+            .mock-btn-container, .hero-btn-container {
+                flex-direction: column !important;
+                gap: 16px;
+            }
+            .mock-btn-container .btn, .hero-btn-container .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="premium-nav">
+        <div class="container-fluid px-4">
+            <div class="nav-container">
+                <div class="logo">
+                    <a href="index.html"
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </a>
+                </div>
+
+                <ul class="nav-links js-nav-menu d-none d-xl-flex">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="home-2.html" style="color: var(--brand-primary);">Home 2</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="test-series.html">Test Series</a></li>
+                    <li><a href="faculty.html">Faculty</a></li>
+                    <li><a href="results.html">Results</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="student-dashboard.html">Dashboard</a></li>
+                
+                    <li class="mobile-actions d-xl-none" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
+                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
+                        <a href="login.html" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
+                    </li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle Dark Mode">
+                        <i class="ph ph-moon"></i>
+                    </button>
+                    <button class="btn btn-outline js-rtl-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle RTL"
+                        style="font-size: 14px;">
+                        RTL
+                    </button>
+                    <a href="login.html" class="btn btn-outline d-none d-xl-flex">Login</a>
+                    
+                    <button class="btn btn-outline d-xl-none js-mobile-menu-toggle">
+                        <i class="ph ph-list"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="home-hero-premium text-center" style="text-align: center;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div
+                        style="text-transform: uppercase; font-weight: 600; color: var(--brand-secondary); margin-bottom: 16px; letter-spacing: 1px;">
+                        The Ultimate Strategy</div>
+                    <h1 style="margin-bottom: 24px; font-size: 56px; color: #ffffff;">From Preparation to <span
+                            style="color: var(--brand-primary);">Performance.</span></h1>
+                    <p
+                        style="font-size: 18px; color: rgba(255, 255, 255, 0.9) !important; margin-bottom: 32px; line-height: 1.6;">
+                        Discover your true potential with RankEd's premium competitive exam preparation platform.</p>
+                    <div style="display: flex; gap: 16px; justify-content: center;" class="hero-btn-container">
+                        <a href="courses.html" class="btn btn-primary"
+                            style="padding: 14px 32px; font-size: 16px;">Explore Courses</a>
+                        <a href="test-series.html" class="btn btn-outline"
+                            style="padding: 14px 32px; font-size: 16px; color: white; border-color: rgba(255,255,255,0.2);">Take
+                            A Mock Test</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1: TOP EXAM CATEGORIES -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 style="margin-bottom: var(--space-4);">Explore Your Potential</h2>
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <a href="exam-details.html" class="premium-card"
+                        style="display: block; height: 100%; background: var(--gradient-primary); color: white; border: none; padding: var(--space-5);">
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: flex-start; height: 100%; flex-direction: column;">
+                            <div>
+                                <span
+                                    style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 14px; font-weight: 600;">Most
+                                    Popular</span>
+                                <h3 style="color: white; font-size: 40px; margin-top: 20px;">UPSC Civil Services</h3>
+                                <p style="color: rgba(255,255,255,0.8); max-width: 400px;">Comprehensive preparation for
+                                    Prelims, Mains, and Interview with India's finest educators.</p>
+                            </div>
+                            <div
+                                style="margin-top: 40px; display: flex; align-items: center; gap: 8px; font-weight: 600;">
+                                View Program <i class="ph ph-arrow-right"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-lg-4 d-flex flex-column gap-4">
+                    <a href="exam-details.html" class="premium-card" style="display: block; flex-grow: 1;">
+                        <h3 style="font-size: 24px; margin-bottom: 8px;">SSC CGL</h3>
+                        <p style="font-size: 14px;">Master Tier I and Tier II with advanced shortcuts.</p>
+                        <div
+                            style="margin-top: auto; padding-top: 20px; font-weight: 600; font-size: 14px; color: var(--brand-primary);">
+                            Explore <i class="ph ph-arrow-right"></i></div>
+                    </a>
+                    <a href="exam-details.html" class="premium-card" style="display: block; flex-grow: 1;">
+                        <h3 style="font-size: 24px; margin-bottom: 8px;">Banking & Insurance</h3>
+                        <p style="font-size: 14px;">SBI PO, IBPS PO, and RBI Grade B preparation.</p>
+                        <div
+                            style="margin-top: auto; padding-top: 20px; font-weight: 600; font-size: 14px; color: var(--brand-primary);">
+                            Explore <i class="ph ph-arrow-right"></i></div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MEET EXPERT FACULTY -->
+    <section class="section-padding section-alt">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: var(--space-5);">
+                <h2>Learn From The Best</h2>
+                <p>Educators who have walked the path and guided thousands to success.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="premium-card faculty-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=256&auto=format&fit=crop"
+                            class="faculty-img" alt="Faculty">
+                        <h4 style="font-size: 20px; margin-bottom: 4px;">Dr. Vikas Mehta</h4>
+                        <div
+                            style="color: var(--brand-primary); font-weight: 600; font-size: 14px; margin-bottom: 12px;">
+                            UPSC History Expert</div>
+                        <p style="font-size: 13px; margin-bottom: 16px;">Former civil servant with 15+ years of teaching
+                            experience.</p>
+                        <a href="faculty-details.html" class="btn btn-outline"
+                            style="width: 100%; font-size: 14px;">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="premium-card faculty-card">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=256&auto=format&fit=crop"
+                            class="faculty-img" alt="Faculty">
+                        <h4 style="font-size: 20px; margin-bottom: 4px;">Anjali Desai</h4>
+                        <div
+                            style="color: var(--brand-primary); font-weight: 600; font-size: 14px; margin-bottom: 12px;">
+                            Quantitative Aptitude</div>
+                        <p style="font-size: 13px; margin-bottom: 16px;">Known for creating lightning-fast calculation
+                            techniques.</p>
+                        <a href="faculty-details.html" class="btn btn-outline"
+                            style="width: 100%; font-size: 14px;">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="premium-card faculty-card">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=256&auto=format&fit=crop"
+                            class="faculty-img" alt="Faculty">
+                        <h4 style="font-size: 20px; margin-bottom: 4px;">Rajeev Kumar</h4>
+                        <div
+                            style="color: var(--brand-primary); font-weight: 600; font-size: 14px; margin-bottom: 12px;">
+                            Indian Polity</div>
+                        <p style="font-size: 13px; margin-bottom: 16px;">Author of best-selling constitution guides.</p>
+                        <a href="faculty-details.html" class="btn btn-outline"
+                            style="width: 100%; font-size: 14px;">View Profile</a>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-6 col-md-6">
+                    <div class="premium-card faculty-card">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=256&auto=format&fit=crop"
+                            class="faculty-img" alt="Faculty">
+                        <h4 style="font-size: 20px; margin-bottom: 4px;">Priya Menon</h4>
+                        <div
+                            style="color: var(--brand-primary); font-weight: 600; font-size: 14px; margin-bottom: 12px;">
+                            English Comprehension</div>
+                        <p style="font-size: 13px; margin-bottom: 16px;">Expert in making vocabulary and grammar
+                            intuitive.</p>
+                        <a href="faculty-details.html" class="btn btn-outline"
+                            style="width: 100%; font-size: 14px;">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE MOCK TEST EXPERIENCE -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div class="mock-test-visual">
+                        <div class="mock-test-header">
+                            <div style="font-family: monospace; font-size: 14px;">UPSC Prelims Full Mock 5</div>
+                            <div style="color: #F5A623; font-weight: 600; font-family: monospace;"><i
+                                    class="ph ph-timer"></i> 01:24:05 left</div>
+                        </div>
+                        <div class="mock-test-body">
+                            <div style="font-size: 12px; margin-bottom: 8px; color: #64748B;">Question 42 of 100</div>
+                            <h4
+                                style="color: white; font-size: 18px; margin-bottom: 24px; font-weight: 500; line-height: 1.5;">
+                                Which of the following statements regarding the 'Panchayati Raj Institution' is correct?
+                            </h4>
+
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div
+                                    style="background: rgba(255,255,255,0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                                    A. It was constitutionalized by the 73rd Amendment Act.</div>
+                                <div
+                                    style="background: rgba(49, 87, 213, 0.2); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--brand-primary); cursor: pointer; color: white;">
+                                    B. It provides a three-tier system in all states regardless of population.</div>
+                                <div
+                                    style="background: rgba(255,255,255,0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                                    C. Seats are reserved for women only at the Gram Panchayat level.</div>
+                                <div
+                                    style="background: rgba(255,255,255,0.05); padding: 12px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                                    D. None of the above.</div>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; margin-top: 32px;" class="mock-btn-container">
+                                <button class="btn btn-outline"
+                                    style="border-color: rgba(255,255,255,0.2); color: white;">Mark for Review</button>
+                                <button class="btn btn-primary">Save & Next</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5 offset-lg-1">
+                    <h2>The Most Realistic Mock Test Experience</h2>
+                    <p style="margin-bottom: var(--space-3);">Don't let the exam interface surprise you. Our testing
+                        engine simulates the exact environment of major CBT (Computer Based Testing) exams.</p>
+
+                    <ul style="list-style: none; padding: 0; margin-bottom: var(--space-4);">
+                        <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 12px;"><i
+                                class="ph-fill ph-check-circle"
+                                style="color: var(--brand-secondary); font-size: 20px;"></i> Identical UI and controls
+                            to actual exams</li>
+                        <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 12px;"><i
+                                class="ph-fill ph-check-circle"
+                                style="color: var(--brand-secondary); font-size: 20px;"></i> Accurate difficulty scaling
+                        </li>
+                        <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 12px;"><i
+                                class="ph-fill ph-check-circle"
+                                style="color: var(--brand-secondary); font-size: 20px;"></i> Negative marking simulation
+                        </li>
+                        <li style="margin-bottom: 12px; display: flex; align-items: center; gap: 12px;"><i
+                                class="ph-fill ph-check-circle"
+                                style="color: var(--brand-secondary); font-size: 20px;"></i> Nationwide percentile
+                            ranking</li>
+                    </ul>
+
+                    <a href="test-series.html" class="btn btn-primary">Explore Test Series</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SMART PERFORMANCE ANALYTICS -->
+    <section class="section-padding section-alt">
+        <div class="container">
+            <div class="row align-items-center flex-row-reverse">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="premium-card">
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Weakest
+                                Subject</div>
+                            <h4 style="font-size: 18px; margin-bottom: 16px; color: var(--accent-performance);">
+                                Quantitative Aptitude</h4>
+                            <div
+                                style="height: 60px; background: var(--bg-secondary); border-radius: 8px; position: relative; overflow: hidden;">
+                                <div
+                                    style="position: absolute; bottom: 0; left: 0; width: 45%; height: 100%; background: var(--accent-performance); opacity: 0.2;">
+                                </div>
+                                <svg style="width: 100%; height: 100%;" preserveAspectRatio="none"
+                                    viewBox="0 0 100 100">
+                                    <polyline fill="none" stroke="var(--accent-performance)" stroke-width="3"
+                                        points="0,80 20,60 40,70 60,30 80,45 100,20" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="premium-card">
+                            <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">Strongest
+                                Subject</div>
+                            <h4 style="font-size: 18px; margin-bottom: 16px; color: var(--brand-secondary);">General
+                                Awareness</h4>
+                            <div
+                                style="height: 60px; background: var(--bg-secondary); border-radius: 8px; position: relative; overflow: hidden;">
+                                <div
+                                    style="position: absolute; bottom: 0; left: 0; width: 88%; height: 100%; background: var(--brand-secondary); opacity: 0.2;">
+                                </div>
+                                <svg style="width: 100%; height: 100%;" preserveAspectRatio="none"
+                                    viewBox="0 0 100 100">
+                                    <polyline fill="none" stroke="var(--brand-secondary)" stroke-width="3"
+                                        points="0,50 20,40 40,45 60,20 80,10 100,5" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="premium-card" style="grid-column: span 2;">
+                            <div
+                                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                                <div style="font-weight: 600;">Time Spent per Question</div>
+                                <div
+                                    style="font-size: 12px; color: var(--brand-primary); background: rgba(49, 87, 213, 0.1); padding: 4px 8px; border-radius: 4px;">
+                                    Improving</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 16px;">
+                                <div
+                                    style="flex: 1; height: 12px; background: var(--bg-secondary); border-radius: 6px;">
+                                    <div
+                                        style="height: 100%; width: 40%; background: var(--brand-primary); border-radius: 6px;">
+                                    </div>
+                                </div>
+                                <div style="font-weight: 700; font-size: 20px;">42s</div>
+                                <div style="font-size: 12px; color: var(--text-secondary);">Target: 36s</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <h2>Analytics That Drive Improvement</h2>
+                    <p style="margin-bottom: var(--space-4);">Data is meaningless without direction. Our engine doesn't
+                        just show scores; it tells you exactly what to practice to improve your rank by mapping your
+                        accuracy against question difficulty.</p>
+                    <a href="results.html" class="btn btn-outline">See How It Works <i
+                            class="ph ph-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: SUCCESS STORIES -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-12 text-center">
+                    <h2>Success Stories</h2>
+                    <p style="margin: 0;">Real students. Real results. Real transformation.</p>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="premium-card" style="text-align: center;">
+                        <p style="font-size: 16px; margin-bottom: 24px; font-style: italic; line-height: 1.6;">"I was
+                            stuck at 85 percentile for months. The weak area analysis showed me I was losing time on RC
+                            passages. I focused purely on that for 3 weeks and jumped to 99.2 percentile."</p>
+                        <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-direction: column;">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop" alt="Sneha" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <div style="font-weight: 600;">Sneha Kapoor</div>
+                                <div style="font-size: 12px; color: var(--brand-primary);">CAT 99.2%iler • IIM Ahmedabad
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="premium-card" style="text-align: center;">
+                        <p style="font-size: 16px; margin-bottom: 24px; font-style: italic; line-height: 1.6;">"The
+                            level of mock tests is exactly what you see in the real exam. No unnecessary tough questions
+                            to scare you, just perfect simulation. It completely cured my exam day anxiety."</p>
+                        <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-direction: column;">
+                            <img src="https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=150&auto=format&fit=crop" alt="Aditya" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <div style="font-weight: 600;">Aditya Sharma</div>
+                                <div style="font-size: 12px; color: var(--brand-primary);">AIR 15 • GATE CS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="premium-card" style="text-align: center;">
+                        <p style="font-size: 16px; margin-bottom: 24px; font-style: italic; line-height: 1.6;">"Dr.
+                            Mehta's history lectures are brilliant. He doesn't just dictate notes; he builds a story
+                            that you never forget. Combined with the revision sheets, history became my strongest
+                            subject."</p>
+                        <div style="display: flex; gap: 12px; align-items: center; justify-content: center; flex-direction: column;">
+                            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop" alt="Kavya" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <div style="font-weight: 600;">Kavya Singh</div>
+                                <div style="font-size: 12px; color: var(--brand-primary);">AIR 84 • UPSC CSE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: PREMIUM ENROLLMENT CTA -->
+    <section class="section-padding">
+        <div class="container">
+            <div
+                style="background: var(--gradient-primary); border-radius: var(--radius-xl); padding: var(--space-8) var(--space-4); text-align: center; color: white; position: relative; overflow: hidden; box-shadow: var(--shadow-xl);">
+                <!-- Abstract background elements -->
+                <div
+                    style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.1);">
+                </div>
+                <div
+                    style="position: absolute; bottom: -100px; left: 10%; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.05);">
+                </div>
+
+                <div style="position: relative; z-index: 2; max-width: 700px; margin: 0 auto;">
+                    <h2 style="color: white; font-size: 48px; margin-bottom: var(--space-3);">Commit to Your Goal Today.
+                    </h2>
+                    <p style="font-size: 18px; color: rgba(255,255,255,0.9); margin-bottom: var(--space-5);">Access all
+                        courses, mock tests, and analytics with the RankEd Ultimate Pass. Your rank won't wait.</p>
+
+                    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                        <a href="pricing.html" class="btn"
+                            style="background: white; color: var(--brand-primary); font-size: 18px; padding: var(--space-3) var(--space-5);">View
+                            Premium Plans</a>
+                        <a href="register.html" class="btn btn-outline"
+                            style="border-color: rgba(255,255,255,0.3); color: white; font-size: 18px;">Create Free
+                            Account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Home 1) -->
+    <footer
+        style="background: var(--bg-card); border-top: 1px solid var(--border-color); padding-top: var(--space-8); padding-bottom: var(--space-4);">
+        <div class="container">
+            <div class="row g-4" style="margin-bottom: var(--space-6);">
+                <div class="col-lg-4 col-md-6">
+                    <div
+                        style="font-size: 24px; font-weight: 700; color: var(--text-primary); font-family: var(--font-display); margin-bottom: var(--space-2); display: flex; align-items: center; gap: 8px;">
+                        <i class="ph-fill ph-graduation-cap" style="color: var(--brand-primary); font-size: 32px;"></i>
+                        <span><span style="color: var(--brand-primary);">Rank</span>Ed</span>
+                    </div>
+                    <p style="font-size: 14px; margin-bottom: var(--space-3); max-width: 280px;">A premium digital exam
+                        preparation platform designed to help students turn preparation into measurable results.</p>
+                    <div style="display: flex; gap: 12px; font-size: 20px;" class="footer-social">
+                        <a href="#"><i class="ph ph-x-logo"></i></a>
+                        <a href="#"><i class="ph ph-facebook-logo"></i></a>
+                        <a href="#"><i class="ph ph-youtube-logo"></i></a>
+                        <a href="#"><i class="ph ph-instagram-logo"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Exams</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="#" style="color: var(--text-secondary);">UPSC CSE</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">SSC CGL</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Banking</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">JEE Main</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">NEET UG</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Platform</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="courses.html" style="color: var(--text-secondary);">Courses</a></li>
+                        <li><a href="test-series.html" style="color: var(--text-secondary);">Test Series</a></li>
+                        <li><a href="faculty.html" style="color: var(--text-secondary);">Faculty</a></li>
+                        <li><a href="results.html" style="color: var(--text-secondary);">Results</a></li>
+                        <li><a href="pricing.html" style="color: var(--text-secondary);">Pricing</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="margin-bottom: var(--space-2); font-size: 16px;">Support</h5>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+                        <li><a href="contact.html" style="color: var(--text-secondary);">Contact Us</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">FAQ</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Privacy Policy</a></li>
+                        <li><a href="#" style="color: var(--text-secondary);">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                style="border-top: 1px solid var(--border-color); padding-top: var(--space-3); display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-secondary);">
+                <div>&copy; 2026 RankEd Platform. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top js-scroll-top" aria-label="Scroll to top">
+        <i class="ph ph-arrow-up"></i>
+    </button>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Simple script to handle roadmap interaction
+        document.addEventListener('DOMContentLoaded', () => {
+            const steps = document.querySelectorAll('.roadmap-step');
+            steps.forEach(step => {
+                step.addEventListener('mouseenter', () => {
+                    steps.forEach(s => s.classList.remove('active'));
+                    step.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
