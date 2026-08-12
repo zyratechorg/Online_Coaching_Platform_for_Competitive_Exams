@@ -273,7 +273,6 @@ a:hover {
 }
 /* Mobile Menu Styles */
 @media (max-width: 1199.98px) {
-    .premium-nav { position: relative; }
     .js-nav-menu {
         position: absolute;
         top: 100%;
