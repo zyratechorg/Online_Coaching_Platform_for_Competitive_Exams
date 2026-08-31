@@ -67,6 +67,7 @@
             border: 1px solid var(--border-color);
             animation: float 6s ease-in-out infinite;
             color: var(--text-primary);
+            text-align: left;
         }
 
         .hero-section .btn-outline {
@@ -157,6 +158,13 @@
         .exam-card {
             border-top: 4px solid var(--brand-primary);
             height: 100%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .exam-card p {
+            min-height: 42px; /* Enforce 2 lines height */
         }
 
         .exam-icon {
@@ -364,7 +372,7 @@
                     <div class="premium-card exam-card">
                         <i class="ph ph-bank exam-icon"></i>
                         <h3 style="font-size: 20px; margin-bottom: 8px;">UPSC CSE</h3>
-                        <p style="font-size: 14px; margin-bottom: 16px;">IAS, IPS, IFS and other Civil Services.</p>
+                        <p style="font-size: 14px; margin-bottom: 16px; min-height: 42px;">IAS, IPS, IFS and other Civil Services.</p>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <span
                                 style="font-size: 12px; font-weight: 600; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 8px; border-radius: 4px;">45
@@ -379,7 +387,7 @@
                     <div class="premium-card exam-card">
                         <i class="ph ph-buildings exam-icon"></i>
                         <h3 style="font-size: 20px; margin-bottom: 8px;">SSC CGL</h3>
-                        <p style="font-size: 14px; margin-bottom: 16px;">Staff Selection Commission Exams.</p>
+                        <p style="font-size: 14px; margin-bottom: 16px; min-height: 42px;">Staff Selection Commission Exams.</p>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <span
                                 style="font-size: 12px; font-weight: 600; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 8px; border-radius: 4px;">28
@@ -392,9 +400,9 @@
 
                 <div class="col-lg-3 col-md-6">
                     <div class="premium-card exam-card">
-                        <i class="ph ph-money exam-icon"></i>
+                        <i class="ph ph-coins exam-icon"></i>
                         <h3 style="font-size: 20px; margin-bottom: 8px;">Banking</h3>
-                        <p style="font-size: 14px; margin-bottom: 16px;">IBPS, SBI PO, Clerk and RBI exams.</p>
+                        <p style="font-size: 14px; margin-bottom: 16px; min-height: 42px;">IBPS, SBI PO, Clerk and RBI exams.</p>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <span
                                 style="font-size: 12px; font-weight: 600; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 8px; border-radius: 4px;">32
@@ -409,7 +417,7 @@
                     <div class="premium-card exam-card">
                         <i class="ph ph-train exam-icon"></i>
                         <h3 style="font-size: 20px; margin-bottom: 8px;">Railway RRB</h3>
-                        <p style="font-size: 14px; margin-bottom: 16px;">NTPC, Group D, and ALP exams.</p>
+                        <p style="font-size: 14px; margin-bottom: 16px; min-height: 42px;">NTPC, Group D, and ALP exams.</p>
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <span
                                 style="font-size: 12px; font-weight: 600; color: var(--text-secondary); background: var(--bg-secondary); padding: 4px 8px; border-radius: 4px;">18
@@ -713,7 +721,7 @@
                                     UPSC CSE</div>
                             </div>
                         </div>
-                        <p style="font-size: 14px; margin-bottom: 20px; font-style: italic;">"The detailed analytics
+                        <p style="font-size: 14px; margin-bottom: 20px; font-style: italic; text-align: center;">"The detailed analytics
                             told me exactly where I was losing marks. The mock tests were extremely close to the actual
                             exam."</p>
 
@@ -744,7 +752,7 @@
                                 </div>
                             </div>
                         </div>
-                        <p style="font-size: 14px; margin-bottom: 20px; font-style: italic;">"I struggled with time
+                        <p style="font-size: 14px; margin-bottom: 20px; font-style: italic; text-align: center;">"I struggled with time
                             management in Quantitative Aptitude. The topic-wise weak area analysis completely changed my
                             strategy."</p>
 
@@ -775,7 +783,7 @@
                                     SSC CGL</div>
                             </div>
                         </div>
-                        <p style="font-size: 14px; margin-bottom: 20px; font-style: italic;">"The structured courses and
+                        <p style="font-size: 14px; margin-bottom: 20px; font-style: italic; text-align: center;">"The structured courses and
                             strict schedule kept me disciplined. The faculty support here is truly exceptional and
                             consistently helpful."</p>
 

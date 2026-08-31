@@ -27,6 +27,20 @@
             border-bottom: 1px solid var(--border-color);
             position: relative;
         }
+        
+        .about-hero-premium h1 {
+            font-size: 56px;
+        }
+
+        @media (max-width: 768px) {
+            .about-hero-premium h1 {
+                font-size: 36px;
+            }
+            .hero-buttons {
+                flex-direction: column !important;
+                align-items: stretch;
+            }
+        }
 
 
 
@@ -90,6 +104,7 @@
             text-align: center;
             height: 100%;
         }
+
         .value-card h4 {
             font-size: 22px;
         }
@@ -145,7 +160,7 @@
         .journey-grid::before {
             content: '';
             position: absolute;
-            top: 24px;
+            top: 18px;
             left: 15px;
             right: 15px;
             height: 4px;
@@ -190,7 +205,7 @@
             transition: all 0.3s;
             text-align: center;
         }
-        
+
         .journey-card h4 {
             font-size: 22px;
         }
@@ -268,16 +283,21 @@
                     <li><a href="results.html">Results</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                     <li><a href="student-dashboard.html">Dashboard</a></li>
-                
-                    <li class="mobile-actions d-xl-none" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
-                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode" style="flex: 1;"><i class="ph ph-moon"></i></button>
-                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL" style="font-size: 14px; flex: 1;">RTL</button>
-                        <a href="login.html" class="btn btn-outline" style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
+
+                    <li class="mobile-actions d-xl-none"
+                        style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+                        <button class="btn btn-outline js-theme-toggle nav-icon-btn" aria-label="Toggle Dark Mode"
+                            style="flex: 1;"><i class="ph ph-moon"></i></button>
+                        <button class="btn btn-outline js-rtl-toggle nav-icon-btn" aria-label="Toggle RTL"
+                            style="font-size: 14px; flex: 1;">RTL</button>
+                        <a href="login.html" class="btn btn-outline"
+                            style="width: 100%; justify-content: center; margin-top: 4px;">Login</a>
                     </li>
                 </ul>
 
                 <div class="nav-actions">
-                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle Dark Mode">
+                    <button class="btn btn-outline js-theme-toggle nav-icon-btn d-none d-xl-flex"
+                        aria-label="Toggle Dark Mode">
                         <i class="ph ph-moon"></i>
                     </button>
                     <button class="btn btn-outline js-rtl-toggle nav-icon-btn d-none d-xl-flex" aria-label="Toggle RTL"
@@ -285,7 +305,7 @@
                         RTL
                     </button>
                     <a href="login.html" class="btn btn-outline d-none d-xl-flex">Login</a>
-                    
+
                     <button class="btn btn-outline d-xl-none js-mobile-menu-toggle">
                         <i class="ph ph-list"></i>
                     </button>
@@ -299,13 +319,16 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <h1 style="margin-bottom: 24px; font-size: 56px; color: #ffffff;">Democratizing <span
+                    <div
+                        style="text-transform: uppercase; font-weight: 600; color: var(--brand-secondary); margin-bottom: 16px; letter-spacing: 1px;">
+                        About Us</div>
+                    <h1 style="margin-bottom: 24px; color: #ffffff;">Democratizing <span
                             style="color: var(--brand-primary);">Education</span> Since 2018</h1>
                     <p
                         style="font-size: 18px; color: rgba(255, 255, 255, 0.9) !important; margin-bottom: 32px; line-height: 1.6;">
                         RankEd was founded with a single mission: to provide high-quality, affordable, and accessible
                         exam preparation to every aspirant in India, regardless of their geographical location.</p>
-                    <div style="display: flex; gap: 16px; justify-content: center; margin-bottom: 48px;">
+                    <div class="hero-buttons" style="display: flex; gap: 16px; justify-content: center; margin-bottom: 48px;">
                         <button class="btn btn-primary" style="padding: 14px 32px; font-size: 16px;">Join Our
                             Team</button>
                         <button class="btn btn-outline"
@@ -314,7 +337,7 @@
                     </div>
 
                     <div
-                        style="display: flex; gap: 40px; justify-content: center; background: rgba(255, 255, 255, 0.1); padding: 24px; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
+                        style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; background: rgba(255, 255, 255, 0.1); padding: 24px; border-radius: 16px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);">
                         <div class="stat-item" style="color: white;">
                             <div class="val" style="color: white;">5M+</div>
                             <div class="lbl" style="color: rgba(255,255,255,0.7);">Learners</div>
@@ -371,7 +394,8 @@
                         <i class="ph-fill ph-student"
                             style="font-size: 32px; color: var(--brand-primary); margin-bottom: 16px;"></i>
                         <h4 style="margin-bottom: 8px;">Student First</h4>
-                        <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Every decision we make, from
+                        <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Every decision we make,
+                            from
                             pricing to feature development, prioritizes the student's success above all else.</p>
                     </div>
                 </div>
@@ -390,7 +414,8 @@
                             style="font-size: 32px; color: var(--brand-primary); margin-bottom: 16px;"></i>
                         <h4 style="margin-bottom: 8px;">Tech-Driven</h4>
                         <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">We build sophisticated
-                            analytics engines to provide personalized feedback that a human tutor simply cannot match.</p>
+                            analytics engines to provide personalized feedback that a human tutor simply cannot match.
+                        </p>
                     </div>
                 </div>
                 <div class="col-xl-3 col-lg-6 col-md-6">
@@ -398,8 +423,10 @@
                         <i class="ph-fill ph-hand-coins"
                             style="font-size: 32px; color: var(--brand-primary); margin-bottom: 16px;"></i>
                         <h4 style="margin-bottom: 8px;">Affordability</h4>
-                        <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Premium education should not be
-                            a luxury. We price our courses to be accessible to students from all economic backgrounds.</p>
+                        <p style="color: var(--text-secondary); font-size: 14px; margin: 0;">Premium education should
+                            not be
+                            a luxury. We price our courses to be accessible to students from all economic backgrounds.
+                        </p>
                     </div>
                 </div>
             </div>
@@ -428,8 +455,7 @@
                             <div style="display: flex; justify-content: center; gap: 12px;">
                                 <a href="#" style="color: var(--text-secondary);"><i
                                         class="ph-fill ph-linkedin-logo"></i></a>
-                                <a href="#" style="color: var(--text-secondary);"><i
-                                        class="ph-fill ph-x-logo"></i></a>
+                                <a href="#" style="color: var(--text-secondary);"><i class="ph-fill ph-x-logo"></i></a>
                             </div>
                         </div>
                     </div>
@@ -447,8 +473,7 @@
                             <div style="display: flex; justify-content: center; gap: 12px;">
                                 <a href="#" style="color: var(--text-secondary);"><i
                                         class="ph-fill ph-linkedin-logo"></i></a>
-                                <a href="#" style="color: var(--text-secondary);"><i
-                                        class="ph-fill ph-x-logo"></i></a>
+                                <a href="#" style="color: var(--text-secondary);"><i class="ph-fill ph-x-logo"></i></a>
                             </div>
                         </div>
                     </div>
@@ -466,8 +491,7 @@
                             <div style="display: flex; justify-content: center; gap: 12px;">
                                 <a href="#" style="color: var(--text-secondary);"><i
                                         class="ph-fill ph-linkedin-logo"></i></a>
-                                <a href="#" style="color: var(--text-secondary);"><i
-                                        class="ph-fill ph-x-logo"></i></a>
+                                <a href="#" style="color: var(--text-secondary);"><i class="ph-fill ph-x-logo"></i></a>
                             </div>
                         </div>
                     </div>
